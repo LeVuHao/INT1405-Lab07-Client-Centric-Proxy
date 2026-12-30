@@ -59,5 +59,14 @@ java -Dfile.encoding=UTF-8 -cp bin consistency.Main
 ### 5. Ảnh chụp màn hình kết quả chạy chương trình
 ![Kết quả chạy chương trình Lab 07](screenshots/demo_output.png)
 
-- Log đầy đủ của lần chạy kiểm thử gần nhất được lưu tại: [`output/run_output.txt`](output/run_output.txt)
-- Báo cáo chi tiết định dạng Word đính kèm tại: [`docs/Bao_Cao_Lab7_Consistency_Models.docx`](docs/Bao_Cao_Lab7_Consistency_Models.docx)
+### 6. Báo cáo thiết kế, Phân tích kỹ thuật & Kết quả kiểm thử
+#### 6.1. Cơ chế Session Proxy & Bảo toàn nhất quán hướng Client
+- **Theo dõi phiên (`ClientSession`):** Lưu trữ độc lập `V_write` (cập nhật sau mỗi lần ghi thành công) và `V_read` (cập nhật sau mỗi lần đọc).
+- **Kiểm định trước khi đọc (`SessionProxy.read`):** Kiểm tra đồng thời `server.getClock() >= client.getVWrite()` (**Read-Your-Writes**) và `server.getClock() >= client.getVRead()` (**Monotonic Reads**). Nếu bản sao đích (`S2` hoặc `S3`) bị chậm, Proxy chặn tạm thời và gọi `fetchAndApplyMissingWrites` để đồng bộ đủ Write Set thiếu rồi kiểm tra lại vector trước khi trả kết quả.
+- **Chống ghi đè sai thứ tự nhân quả:** `ReplicaServer.applyWrite` lưu `keyClocks` theo từng khóa để bỏ qua các bản ghi trùng hoặc nhân quả cũ hơn.
+
+#### 6.2. Kết quả kiểm thử (`ConsistencyTest`: 4/4 PASS & `Main`: 4 kịch bản)
+- Đạt `4/4` unit tests (`VectorClock`, Read-Your-Writes, Monotonic Reads, Write-Set Catch-up) và đối chứng trực tiếp lỗi `Read-Your-Writes Anomaly` khi bỏ qua Proxy (`S2` trả về `'null'`) so với đọc qua Proxy (`S2` đồng bộ lên `(1, 0, 0)` và trả về đúng dữ liệu).
+
+- Log đầy đủ của lần chạy kiểm thử gần nhất: [`output/run_output.txt`](output/run_output.txt)
+- Báo cáo chi tiết định dạng Word đính kèm: [`docs/Bao_Cao_Lab7_Consistency_Models.docx`](docs/Bao_Cao_Lab7_Consistency_Models.docx)
