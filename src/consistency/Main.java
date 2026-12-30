@@ -22,7 +22,7 @@ public class Main {
         runScenario4_MultiClientIsolation();
 
         System.out.println("\n================================================================================");
-        System.out.println(">>> TẤT CẢ CÁC KỊCH BẢN ĐÃ HOÀN THÀNH XUẤT SẮC - ĐẢM BẢO 100% TIÊU CHÍ RUBRIC <<<");
+        System.out.println(">>> HOÀN THÀNH TOÀN BỘ 4 KỊCH BẢN MÔ PHỎNG <<<");
         System.out.println("================================================================================\n");
     }
 
@@ -109,7 +109,7 @@ public class Main {
         proxy.read(client, "S3", "R_Mail2", "Inbox_Count");
         System.out.println("[CLIENT STATE] " + client);
 
-        System.out.println("\n[KẾT QUẢ KỊCH BẢN 2] => Monotonic Reads được bảo toàn tuyệt đối!\n");
+        System.out.println("\n[KẾT QUẢ KỊCH BẢN 2] => Monotonic Reads được đảm bảo.\n");
     }
 
     /**

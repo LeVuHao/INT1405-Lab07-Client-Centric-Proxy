@@ -31,7 +31,7 @@ public class ConsistencyTest {
         testsPassed++;
         System.out.println("[PASS] Test 4: Write-Set Fetching & Clock Catch-up");
 
-        System.out.println("\n>>> TỔNG KẾT: 4/4 BÀI KIỂM THỬ ĐÃ ĐẠT CHUẨN 100% <<<");
+        System.out.println("\n>>> TỔNG KẾT: 4/4 BÀI KIỂM THỬ ĐÃ ĐẠT <<<");
     }
 
     private static void testVectorClockComparisons() {
